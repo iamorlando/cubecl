@@ -436,6 +436,8 @@ impl WgpuStream {
                         label: Some("CubeCL Write Flush Encoder"),
                     });
             let index = self.queue.submit([write_flush_encoder.finish()]);
+            #[cfg(target_family = "wasm")]
+            let _ = index;
 
             // Wait for the GPU to finish processing these writes before continuing.
             #[cfg(not(target_family = "wasm"))]
