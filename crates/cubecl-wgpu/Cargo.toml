@@ -30,6 +30,7 @@ std = [
 # 'msl' and 'spirv' features are exclusive
 # TODO find a way to have wgpu runtime auto-compiler to support several compilers at the same time
 msl = ["cubecl-cpp/metal"]
+metal = ["msl", "wgpu/metal"]
 profile-tracy = ["tracy-client"]
 spirv = [
     "cubecl-spirv",
@@ -38,6 +39,13 @@ spirv = [
     "cubecl-common/compilation-cache",
     "cubecl-common/hash",
 ]
+vulkan = [
+    "spirv",
+    "wgpu/vulkan",
+    "wgpu/vulkan-portability",
+]
+webgpu = ["wgpu/webgpu"]
+all-platforms = ["wgpu/default"]
 
 spirv-dump = ["std"]
 vulkan-validate = []
@@ -88,7 +96,11 @@ wasm-bindgen-futures = { workspace = true }
 
 ## wgpu dependency for platforms other than macOS
 [target.'cfg(not(target_os = "macos"))'.dependencies]
-wgpu = { workspace = true, features = ["fragile-send-sync-non-atomic-wasm"] }
+wgpu = { workspace = true, features = [
+    "std",
+    "wgsl",
+    "fragile-send-sync-non-atomic-wasm",
+] }
 ## Uncomment if targeting metal through msl feature
 # wgpu = { git = "https://github.com/tracel-ai/wgpu", features = ["fragile-send-sync-non-atomic-wasm"], rev = "624db2ae762b83446693020ae637e2c5879b3af9" }
 ## For development on wgpu uncomment this one and make it point to your local wgpu repo
@@ -97,7 +109,8 @@ wgpu = { workspace = true, features = ["fragile-send-sync-non-atomic-wasm"] }
 # To install MoltenVK, install the VulkanSDK: https://vulkan.lunarg.com/sdk/home#mac
 [target.'cfg(target_os = "macos")'.dependencies]
 wgpu = { workspace = true, features = [
-    "vulkan-portability",
+    "std",
+    "wgsl",
     "fragile-send-sync-non-atomic-wasm",
 ] }
 ## Uncomment if targeting metal through msl feature
